@@ -1,0 +1,44 @@
+{
+  "description": "Seed LTM documents that pre-populate the cross-agent demo. The Job Seeker agent has had a session with cand_007 — the recruiter (Talent Scout) sees these in moment 3.",
+  "ltm": [
+    {
+      "user_id": "cand_007",
+      "subject_id": "cand_007",
+      "actor": "job_seeker",
+      "kind": "preference",
+      "content": "Comp expectation $190k base, open to remote-first or hybrid in NYC. Looking actively for a senior backend role in fintech.",
+      "structured": {
+        "comp_expectation": 190000,
+        "remote_ok": true,
+        "location_flex": ["New York, NY", "Remote"],
+        "active": true,
+        "interests": "fintech payments platforms"
+      },
+      "session_id": "sess_jobseeker_pre"
+    },
+    {
+      "user_id": "cand_007",
+      "subject_id": "cand_007",
+      "actor": "job_seeker",
+      "kind": "note",
+      "content": "Mentioned dislike of on-call rotations more frequent than 1-week-in-6.",
+      "structured": {"oncall_max_freq_weeks": 6},
+      "session_id": "sess_jobseeker_pre"
+    },
+    {
+      "user_id": "cand_055",
+      "subject_id": "cand_055",
+      "actor": "job_seeker",
+      "kind": "preference",
+      "content": "Open to NYC only. Comp expectation $210k base. Interested in payments and ledger systems.",
+      "structured": {
+        "comp_expectation": 210000,
+        "remote_ok": false,
+        "location_flex": ["New York, NY"],
+        "active": true,
+        "interests": "payments, ledger, gRPC"
+      },
+      "session_id": "sess_jobseeker_pre"
+    }
+  ]
+}

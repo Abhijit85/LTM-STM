@@ -1,0 +1,35 @@
+[
+  {
+    "job_id": "job_payments_001",
+    "title": "Senior Backend Engineer — Payments Platform",
+    "company_name": "Fintech Co",
+    "location": "New York, NY",
+    "remote_ok": true,
+    "skills": ["Python", "FastAPI", "Kafka", "PostgreSQL", "AWS"],
+    "comp_min": 180000,
+    "comp_max": 230000,
+    "description": "Lead backend on the payments platform. Heavy event-driven Python on AWS. PCI-DSS environment. Open to remote within US."
+  },
+  {
+    "job_id": "job_ml_002",
+    "title": "Staff ML Platform Engineer",
+    "company_name": "ScaleAI Co",
+    "location": "San Francisco, CA",
+    "remote_ok": false,
+    "skills": ["Python", "PyTorch", "Ray", "Kubernetes"],
+    "comp_min": 240000,
+    "comp_max": 320000,
+    "description": "Own the training and serving platform for an org of 100+ ML engineers."
+  },
+  {
+    "job_id": "job_data_003",
+    "title": "Senior Data Engineer — Real-time CDC",
+    "company_name": "DataCloud Co",
+    "location": "Austin, TX",
+    "remote_ok": true,
+    "skills": ["Airflow", "dbt", "Snowflake", "Kafka", "Debezium"],
+    "comp_min": 165000,
+    "comp_max": 210000,
+    "description": "Build the real-time CDC stack feeding our analytics warehouse."
+  }
+]

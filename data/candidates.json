@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "cand_007",
+    "name": "Priya Ramanathan",
+    "resume_title": "Senior Backend Engineer",
+    "category": ["Software Engineer", "Backend"],
+    "experience_years": 8,
+    "location": "New York, NY",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "AWS", "Kafka", "MongoDB"],
+    "resume_text": "Senior backend engineer with 8 years across fintech and SaaS. Built event-driven services on Kafka and AWS. Led a 4-person team replatforming a monolith to microservices on EKS. Strong on async Python (FastAPI, asyncio) and database internals."
+  },
+  {
+    "_id": "cand_011",
+    "name": "Marco Lin",
+    "resume_title": "Staff ML Platform Engineer",
+    "category": ["Machine Learning", "Platform"],
+    "experience_years": 11,
+    "location": "San Francisco, CA",
+    "skills": ["Python", "PyTorch", "Ray", "Kubernetes", "MLflow", "Spark"],
+    "resume_text": "Staff engineer building ML platforms. Designed Ray + Kubernetes training infra serving 200+ ML engineers. Contributed to MLflow and ran production model registry at scale."
+  },
+  {
+    "_id": "cand_022",
+    "name": "Anika Sharma",
+    "resume_title": "Senior Data Engineer",
+    "category": ["Data Engineering"],
+    "experience_years": 7,
+    "location": "Austin, TX",
+    "skills": ["Python", "Airflow", "Spark", "dbt", "Snowflake", "Kafka"],
+    "resume_text": "Data engineer with deep Airflow + dbt + Snowflake experience. Built a real-time CDC pipeline from MySQL to Snowflake using Debezium and Kafka. Comfortable owning the stack end-to-end."
+  },
+  {
+    "_id": "cand_033",
+    "name": "Jordan Whitaker",
+    "resume_title": "Senior Frontend Engineer",
+    "category": ["Frontend", "Web"],
+    "experience_years": 6,
+    "location": "Remote (US)",
+    "skills": ["TypeScript", "React", "Next.js", "GraphQL", "Tailwind"],
+    "resume_text": "Frontend engineer focused on accessibility, performance and DX. Migrated a CRA app to Next.js cutting LCP by 60%. Built a typed GraphQL client used across three product surfaces."
+  },
+  {
+    "_id": "cand_044",
+    "name": "Hiroshi Tanaka",
+    "resume_title": "Principal Site Reliability Engineer",
+    "category": ["SRE", "Infrastructure"],
+    "experience_years": 13,
+    "location": "Seattle, WA",
+    "skills": ["Kubernetes", "Terraform", "Go", "Prometheus", "AWS", "Linux"],
+    "resume_text": "Principal SRE with deep expertise in Kubernetes, Terraform, and incident response. Drove a region-wide failover automation that cut MTTR from 22m to 4m."
+  },
+  {
+    "_id": "cand_055",
+    "name": "Lara Okonkwo",
+    "resume_title": "Senior Backend Engineer (Fintech)",
+    "category": ["Software Engineer", "Backend", "Fintech"],
+    "experience_years": 9,
+    "location": "New York, NY",
+    "skills": ["Java", "Kotlin", "Kafka", "PostgreSQL", "AWS", "gRPC"],
+    "resume_text": "Backend engineer in fintech: built ledger and payments services. PCI-DSS exposure. Led a successful migration from Postgres single-master to Patroni + pgBouncer."
+  }
+]
