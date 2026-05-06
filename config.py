@@ -25,6 +25,7 @@ class CollectionSpec:
 @dataclass(frozen=True)
 class Settings:
     use_mock: bool
+    memory_backend: str  # 'atlas' | 'mock' — defaults to follow use_mock
 
     mongo_uri: str
     db_name: str
@@ -54,8 +55,14 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    use_mock = _bool(os.getenv("USE_MOCK"), default=True)
+    # MEMORY_BACKEND defaults to mock when USE_MOCK=true, atlas otherwise — but can be
+    # forced to 'mock' explicitly for hybrid mode (live resumes, in-memory writes).
+    explicit_backend = (os.getenv("MEMORY_BACKEND") or "").strip().lower()
+    memory_backend = explicit_backend or ("mock" if use_mock else "atlas")
     return Settings(
-        use_mock=_bool(os.getenv("USE_MOCK"), default=True),
+        use_mock=use_mock,
+        memory_backend=memory_backend,
         mongo_uri=os.getenv("MONGODB_ATLAS_URI", ""),
         db_name=os.getenv("ATLAS_DB_NAME", "resumeDB"),
         resumes=CollectionSpec(

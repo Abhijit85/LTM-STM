@@ -58,6 +58,12 @@ def build_services(settings: Settings = SETTINGS) -> Services:
 
         seed_mock(store, embedder)
         seed_mock_memory(store, embedder)
+    # Hybrid mode (live resumes, in-memory memory): seed only the cross-agent
+    # memory documents — the resumes collection is live and we don't touch it.
+    elif store.mode == "atlas" and settings.memory_backend == "mock" and store.ltm.count() == 0:
+        from scripts.seed_data import seed_mock_memory
+
+        seed_mock_memory(store, embedder)
 
     return Services(
         settings=settings, store=store, embedder=embedder,

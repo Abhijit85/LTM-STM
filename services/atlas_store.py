@@ -273,15 +273,28 @@ class Store:
 
         self.resumes = _atlas(s.resumes.name, s.resumes.index_name, s.resumes.embedding_field)
         self.jobs = _atlas(s.jobs.name, s.jobs.index_name, s.jobs.embedding_field)
-        self.ltm = _atlas(s.ltm.name, s.ltm.index_name, s.ltm.embedding_field)
-        self.stm = _atlas(s.stm_coll, "", "__none__")
-        self.lineage = _atlas(s.lineage_coll, "", "__none__")
+
+        if s.memory_backend == "mock":
+            # Hybrid mode: live resumes/jobs read access, in-memory writes for the
+            # collections we own. Useful when the Atlas user is read-only.
+            self.ltm = InMemoryCollection(
+                s.ltm.name, index_name=s.ltm.index_name, embedding_field=s.ltm.embedding_field,
+            )
+            self.stm = InMemoryCollection(s.stm_coll, index_name="", embedding_field="__none__")
+            self.lineage = InMemoryCollection(s.lineage_coll, index_name="", embedding_field="__none__")
+            logger.info("HYBRID mode: resumes/jobs on Atlas, memory/lineage in-memory.")
+        else:
+            self.ltm = _atlas(s.ltm.name, s.ltm.index_name, s.ltm.embedding_field)
+            self.stm = _atlas(s.stm_coll, "", "__none__")
+            self.lineage = _atlas(s.lineage_coll, "", "__none__")
+            logger.info("ATLAS mode: all collections on Atlas.")
+
         host = s.mongo_uri.split("@")[-1].split("/")[0] if "@" in s.mongo_uri else s.mongo_uri
-        logger.info("Store initialised in ATLAS mode (cluster=%s, db=%s).", host, s.db_name)
+        logger.info("Atlas connected: cluster=%s, db=%s.", host, s.db_name)
 
     def ensure_memory_index(self) -> None:
         """Create the LTM vector index if needed. Safe to call repeatedly."""
-        if self.mode != "atlas":
+        if self.mode != "atlas" or self.settings.memory_backend != "atlas":
             return
         from pymongo.errors import OperationFailure
 
@@ -317,5 +330,12 @@ class Store:
         except OperationFailure as exc:
             msg = str(exc).lower()
             if "already exists" in msg or "already defined" in msg:
+                return
+            if "not authorized" in msg or "unauthorized" in msg:
+                logger.warning(
+                    "Cannot create LTM vector index (user lacks createSearchIndexes). "
+                    "Falling back to find()-based LTM recall — semantic_recall will "
+                    "still work via the in-driver fallback."
+                )
                 return
             raise
